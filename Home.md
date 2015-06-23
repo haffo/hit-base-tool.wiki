@@ -41,7 +41,7 @@ The base tool in itself is domain independent and is using maven to manage its b
 5. Run `bower install`
 6. Run `grunt build`. This will build the client and export to hit-base-tool/hit-base-web/webapps/
 
-Server Side
+## Server Side
 1. mvn install all the dependencies of the project
 2. Go to hit-base-tool root directory and run `mvn clean install` to generate the war file 
 
