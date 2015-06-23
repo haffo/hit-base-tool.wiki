@@ -32,7 +32,7 @@ The base tool in itself is domain independent and is using maven to manage its b
 2. Create a separate domain specific package
 3- Update the forked repository pom file to include the new package as a dependency.
 
-# How to set build project ?
+# How to build ?
 ## Client Side
 1. Install nodejs: https://nodejs.org/
 2. Install grunt and grunt-cli: http://gruntjs.com/getting-started 
