@@ -1,25 +1,15 @@
 Welcome to the hit-base-tool wiki!
 
 # Overview
-The hit-base tool is the foundational tool for the MU-3 ONC 2015 Certification Program Validation Suites. The base tool is configurable and domain independent. The base tool is composed of multiple packages:
-1. hit-base-service
-2. hit-base-web
+This wiki is for developer desiring to create an instance of the ONC MU-3 2015 Certification Program Validation Suites tool from the hit-base-tool.
 
-## hit-base-service
-This is the service layer of the base-tool. It contains services only specific to the base-tool. Here we can put specific validation plugin shared across MU-3 tools independently to the domain implementation (eRx,HL7) etc...
-
-## hit-base-web
-This contains the rest api of the tool.
-
-# How to set up the project ?
-The tool is created using the following technologies:
-
+# Tool Architecture (in progress)
+The tool is developed using the following technologies:
 ### Server Side
 * Spring 4 
 * Hibernate 
 * H2 DB
 * Maven for build and dependency management 
-
 ### Client Side:
 * Angular JS
 * Bower 
@@ -29,10 +19,53 @@ The tool is created using the following technologies:
 # How to configure ?
 The base tool in itself is domain independent and is using maven to manage its build and dependencies. To configure the base the domain developer must:
 1. Fork the hit-base-tool repository 
-2. Create a separate domain specific package
+2. Create a separate domain specific package (hit-hl7-v2, hit-eprescribing etc...) 
 3- Update the forked repository pom file to include the new package as a dependency.
 
-# How to build ?
+The new package must either have direct implementation of interfaces in the hit-core or must must have dependencies that have the implementation of the interfaces in the hit-core. The following interface must be implemented in the new package:
+
+* gov.nist.hit.core.service.MessageValidator
+* gov.nist.hit.core.service.ProfileParser
+* gov.nist.hit.core.service.MessageParser 
+
+
+### Resource bundle Configuration 
+The tool gets all its confiugration information from the resource bundle. The resource bundle is a maven dependency (jar) containing necessary resources. The structure of the resource bundle is as follow:
+
+    1. About
+    2. Context-based 
+    3. Context-free
+    4. Documentation
+    5. Global
+       5.1 Global/Profiles
+       5.1 Global/Constraints
+       5.1 Global/Tables
+
+ 1. About
+This folder contains the metadata information of the tool. The information are stored in the MetaData.json file with the following structure:
+`{
+    	"version"	: "1.0-beta",
+    	"igVersion":"",
+    	"name"	:"",
+		"domain"		:"",
+		"adminEmail"	:"",
+		"description"	:"",
+		"header" 	:"",
+		"homeTitle":"Welcome",
+		"homeContent":""
+}`
+
+2. Context-based 
+It contains the non-global context-based artifacts such as TestPlan, TestCaseGroup, TestCase, TestStep etc...
+The dependency is as follow:
+TestPlan --> TestCaseGroup[1..*] --> TestCaseGroup[1..*] -->TestCase[1..*] --> TestStep[1..*].
+         --> TestCase[1..*] --> TestStep[1..*]
+
+A TestPlan has a list of TestCaseGroups or TestCases. A TestCaseGroup can contain a list of TestCaseGroups or TestCases. A TestCase  must contain at least one TestStep.
+Please see the example resource bundle for the structure of the resource bundle.
+
+ 
+# How to build
 ## Client Side
 1. Install nodejs: https://nodejs.org/
 2. Install grunt and grunt-cli: http://gruntjs.com/getting-started 
@@ -43,7 +76,4 @@ The base tool in itself is domain independent and is using maven to manage its b
 
 ## Server Side
 1. mvn install all the dependencies of the project
-2. Go to hit-base-tool root directory and run `mvn clean install` to generate the war file 
-
-
-
+2. Go to hit-base-tool root directory and run `mvn install` to generate the war file.
