@@ -44,6 +44,8 @@ The tool gets all its confiugration information from the resource bundle. The re
 
 #### About
 This folder contains the metadata information of the tool. The information are stored in the MetaData.json file with the following structure:
+***
+
 `{`
     	`"version"	: "1.0-beta",`
     	`"igVersion":"",`
