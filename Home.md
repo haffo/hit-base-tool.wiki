@@ -42,7 +42,7 @@ The tool gets all its confiugration information from the resource bundle. The re
        5.1 Global/Constraints
        5.1 Global/Tables
 
- 1. About
+#### About
 This folder contains the metadata information of the tool. The information are stored in the MetaData.json file with the following structure:
 `{
     	"version"	: "1.0-beta",
@@ -56,7 +56,7 @@ This folder contains the metadata information of the tool. The information are s
 		"homeContent":""
 }`
 
-2. Context-based 
+#### Context-based 
 It contains the non-global context-based artifacts such as TestPlan, TestCaseGroup, TestCase, TestStep etc...
 The dependency is as follow: 
 
@@ -70,6 +70,13 @@ The dependency is as follow:
 
 A TestPlan has a list of TestCaseGroups or TestCases. A TestCaseGroup can contain a list of TestCaseGroups or TestCases. A TestCase  must contain at least one TestStep.
  
+
+#### Context-free 
+
+
+#### Documentation
+
+
 # How to build
 ## Client Side
 1. Install nodejs: https://nodejs.org/
@@ -82,3 +89,5 @@ A TestPlan has a list of TestCaseGroups or TestCases. A TestCaseGroup can contai
 ## Server Side
 1. mvn install all the dependencies of the project
 2. Go to hit-base-tool root directory and run `mvn install` to generate the war file.
+
+
