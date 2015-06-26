@@ -44,17 +44,17 @@ The tool gets all its confiugration information from the resource bundle. The re
 
 #### About
 This folder contains the metadata information of the tool. The information are stored in the MetaData.json file with the following structure:
-`{
-    	"version"	: "1.0-beta",
-    	"igVersion":"",
-    	"name"	:"",
-		"domain"		:"",
-		"adminEmail"	:"",
-		"description"	:"",
-		"header" 	:"",
-		"homeTitle":"Welcome",
-		"homeContent":""
-}`
+`{`
+    	`"version"	: "1.0-beta",`
+    	`"igVersion":"",`
+    	`"name"	:"",`
+		`"domain"		:"",`
+		`"adminEmail"	:"",`
+		`"description"	:"",`
+		`"header" 	:"",`
+		`"homeTitle":"Welcome",`
+		`"homeContent":""`
+`}`
 
 #### Context-based 
 It contains the non-global context-based artifacts such as TestPlan, TestCaseGroup, TestCase, TestStep etc...
@@ -94,4 +94,3 @@ A TestPlan has a list of TestCaseGroups or TestCases. A TestCaseGroup can contai
 ## Server Side
 1. mvn install all the dependencies of the project
 2. Go to hit-base-tool root directory and run `mvn install` to generate the war file.
-
