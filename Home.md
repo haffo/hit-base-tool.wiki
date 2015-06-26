@@ -74,11 +74,11 @@ A TestPlan has a list of TestCaseGroups or TestCases. A TestCaseGroup can contai
 ##### TestPlan
 A TestPlan folder must contain all its test case and test case groups folder plus the descriptor file called TestPlan.json. The TestPlan is identified by its descriptor file  `TestPlan.json`
 ###### TestPlan.json Example
-`{`
-  `"id" : 2,`
-  `"name" : "IZ_Admin_Child",`
-  `"description" : "IZ_Admin_Child"`
-`}`
+``{``
+  ``"id" : 2,``
+  ``"name" : "IZ_Admin_Child",``
+  ``"description" : "IZ_Admin_Child"``
+``}``
 
 ##### TestCaseGroup
 A TestCaseGroup folder is under a TestPlan folder and must contain all its test case or test case groups folder plus the descriptor file called TestCaseGroup.json. The TestPlan is identified by its descriptor file  `TestCaseGroup.json`
