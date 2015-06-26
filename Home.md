@@ -3,7 +3,7 @@ Welcome to the hit-base-tool wiki!
 # Overview
 This wiki is for developer desiring to create an instance of the ONC MU-3 2015 Certification Program Validation Suites tool from the hit-base-tool.
 
-# Tool Architecture (in progress)
+# Architecture (in progress)
 The tool is developed using the following technologies:
 ### Server Side
 * Spring 4 
@@ -44,7 +44,6 @@ The tool gets all its confiugration information from the resource bundle. The re
 
 #### About
 This folder contains the metadata information of the tool. The information are stored in the MetaData.json file with the following structure:
-***
 
 `{`
     	`"version"	: "1.0-beta",`
@@ -70,8 +69,78 @@ The dependency is as follow:
        * TestCase[0..*]
           * TestStep[1..*]
 
-A TestPlan has a list of TestCaseGroups or TestCases. A TestCaseGroup can contain a list of TestCaseGroups or TestCases. A TestCase  must contain at least one TestStep.
+A TestPlan has a list of TestCaseGroups or TestCases. A TestCaseGroup can contain a list of TestCaseGroups or TestCases. A TestCase  must contain at least one TestStep. 
+
+##### TestPlan
+A TestPlan folder must contain all its test case and test case groups folder plus the descriptor file called TestPlan.json. The TestPlan is identified by its descriptor file  `TestPlan.json`
+###### TestPlan.json Example
+`{`
+  `"id" : 2,`
+  `"name" : "IZ_Admin_Child",`
+  `"description" : "IZ_Admin_Child"`
+`}`
+
+##### TestCaseGroup
+A TestCaseGroup folder is under a TestPlan folder and must contain all its test case or test case groups folder plus the descriptor file called TestCaseGroup.json. The TestPlan is identified by its descriptor file  `TestCaseGroup.json`
+###### TestCaseGroup.json Example
+`{`
+  `"id" : 3,`
+  `"name" : "Z41 Display Response Messages",`
+  `"description" : "Z41 Display Response Messages"`
+`}`
+
+##### TestCase
+A TestCase folder is under a TestPlan or TestCaseGroup folder and must contain all its test steps folder plus the following files:
+* TestCase.json: The descriptor file used to identify a TestCase folder and contains information related to the TestCase such as its name, description etc. An example of TestCase.json is as follow:
+
+`{`
+  `"id" : 3,`
+  `"name" : "IZ_1_1_Admin_Child",`
+  `"description" : "IZ_1_1_Admin_Child"`
+`}`
+
+* TestStory.json: Contains the story of  the TestCase and its objectives. Its structure is as follow:
+
+`{`
+          `"teststorydesc" : " No Description",`
+          `"comments" : "No Comments",`
+          `"preCondition" : "No PreCondition",`
+          `"postCondition" : "No PostCondition",`
+          `"testObjectives" : "No Test Objectives",`
+          `"evaluationCriteria" : "No evaluation criteria",`
+          `"notes" : "No Note"`
+`}`
+
+* TestStory.pdf
+* TestStory.html
+* TestPackage.pdf
+* TestPackage.html
  
+##### TestStep 
+A TestStep folder is under a TestCase folder and must contain the following files:
+* TestStep.json: The descriptor file used to identify a TestStep folder and contains information related to the TestStep such as its name, description, the profile, constraint and valueSet library it is linked to.
+** profileId: This is the id of a Conformance Profile from Global/Profiles (ConformanceProfile/@ID)
+** valueSetLibraryId: This is the id of the Value Set Library from Global/Tables (ValueSetLibrary/@ValueSetLibraryIdentifier)
+** constraintId: This is the id of a constraint library from Global/Constraints
+Example of TestStep.json
+`{`
+  `"id" : 3,`
+  `"name" : "Response-TC-1.0",`
+  `"description" : "Response-TC-1.0",`
+  `"profileId":"dbf6c675-684b-4cb1-8250-5c88f8fdbfe5",`
+  `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22",`
+  `"constraintId":"2c33463f-c04d-4564-a66d-f236bd0ef9d6"`
+`}`
+ 
+* Message.text: An example of message
+* Constraints.xml: The constraint file specific to this test step
+* TestStory.[json/html/pdf]
+* MessageContent.[json/html/pdf]
+* VendorDataSheet.[json/html/pdf]
+* JurorDocument.[json/html/pdf]
+* TestPackage[.html/.pdf]
+
+
 
 #### Context-free 
 
