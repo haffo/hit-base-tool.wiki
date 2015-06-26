@@ -29,7 +29,8 @@ The new package must either have direct implementation of interfaces in the hit-
 * gov.nist.hit.core.service.MessageParser 
 
 
-### Resource bundle Configuration 
+### Resource bundle Configuration
+Please see the example resource bundle for the structure of the resource bundle. 
 The tool gets all its confiugration information from the resource bundle. The resource bundle is a maven dependency (jar) containing necessary resources. The structure of the resource bundle is as follow:
 
     1. About
@@ -57,13 +58,17 @@ This folder contains the metadata information of the tool. The information are s
 
 2. Context-based 
 It contains the non-global context-based artifacts such as TestPlan, TestCaseGroup, TestCase, TestStep etc...
-The dependency is as follow:
-TestPlan --> TestCaseGroup[1..*] --> TestCaseGroup[1..*] -->TestCase[1..*] --> TestStep[1..*].
-         --> TestCase[1..*] --> TestStep[1..*]
+The dependency is as follow: 
+
+    * TestPlan
+      * TestCaseGroup[0..*]
+        * TestCaseGroup[0..*]
+          * TestCase[1..*]
+             * TestStep[1..*]
+       * TestCase[0..*]
+          * TestStep[1..*]
 
 A TestPlan has a list of TestCaseGroups or TestCases. A TestCaseGroup can contain a list of TestCaseGroups or TestCases. A TestCase  must contain at least one TestStep.
-Please see the example resource bundle for the structure of the resource bundle.
-
  
 # How to build
 ## Client Side
