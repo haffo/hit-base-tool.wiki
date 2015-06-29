@@ -158,10 +158,10 @@ Example of TestStep.json
 For instructions: https://guides.github.com/activities/forking/
 
 ## Install hit-core dependency
-`* git clone https://github.com/haffo/hit-core.git hit-core `
-`* mvn install`
+* `git clone https://github.com/haffo/hit-core.git hit-core`
+* `mvn install`
 
-## Install hit-core-hl7v2 dependency (hl7v2 tools)
+## Install hit-core-hl7v2 dependency (only for hl7 v2 domain)
 `* git clone https://github.com/haffo/hit-core-hl7v2.git hit-core-hl7v2 `
 `* mvn install`
 
