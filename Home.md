@@ -156,7 +156,7 @@ Example of TestStep.json
 # How to build (in progress) 
 ## Fork the repo 
 For instructions: https://guides.github.com/activities/forking/
-## add your domain specific dependency to the pom file of hit-base-web
+## Add your domain specific dependencies (resource bundle etc...) to the pom file of hit-base-web
 
 ### Client Side (optional)
 1. Install nodejs: https://nodejs.org/
