@@ -34,8 +34,8 @@ Please see the example resource bundle for the structure of the resource bundle.
 The tool gets all its confiugration information from the resource bundle. The resource bundle is a maven dependency (jar) containing necessary resources. The structure of the resource bundle is as follow:
 
     1. About
-    2. Context-based 
-    3. Context-free
+    2. Contextbased 
+    3. Contextfree
     4. Documentation
     5. Global
        5.1 Global/Profiles
