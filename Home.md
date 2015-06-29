@@ -57,7 +57,7 @@ This folder contains the metadata information of the tool. The information are s
 		`"homeContent":""`
 `}`
 
-#### Context-based 
+#### Contextbased 
 It contains the non-global context-based artifacts such as TestPlan, TestCaseGroup, TestCase, TestStep etc...
 The dependency is as follow: 
 
@@ -141,7 +141,7 @@ Example of TestStep.json
 * TestPackage[.html/.pdf]
 
 
-#### Context-free 
+#### Contextfree 
 The Context-free test cases are found under Context-free. A Context-free test case folder is identifier by the TestObject.json descriptor file. The TestObject.json descriptor looks a lot like the TestStep.json descriptor file. An example is:
 
 `{`
