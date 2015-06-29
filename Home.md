@@ -153,8 +153,12 @@ Example of TestStep.json
 ##### Global/Tables
 ##### Global/Constraints
 
-# How to build
-## Client Side
+# How to build (in progress) 
+## Fork the repo 
+For instructions: https://guides.github.com/activities/forking/
+## add your domain specific dependency to the pom file of hit-base-web
+
+### Client Side (optional)
 1. Install nodejs: https://nodejs.org/
 2. Install grunt and grunt-cli: http://gruntjs.com/getting-started 
 3. Navigate to hit-base-tool/hit-base-web/client
