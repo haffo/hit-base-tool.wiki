@@ -156,11 +156,19 @@ Example of TestStep.json
 # How to build (in progress) 
 ## Fork the repo 
 For instructions: https://guides.github.com/activities/forking/
-## Add domain specific dependencies
+
+## Install hit-core dependency
+`* git clone https://github.com/haffo/hit-core.git hit-core `
+`* mvn install`
+
+## Install hit-core-hl7v2 dependency (hl7v2 tools)
+`* git clone https://github.com/haffo/hit-core-hl7v2.git hit-core-hl7v2 `
+`* mvn install`
+
+## Add others domain specific dependencies
 Ex. resource bundle etc... to the pom file of hit-base-web
 
-
-### Client Side (optional)
+## Build client (optional)
 1. Install nodejs: https://nodejs.org/
 2. Install grunt and grunt-cli: http://gruntjs.com/getting-started 
 3. Navigate to hit-base-tool/hit-base-web/client
@@ -168,6 +176,6 @@ Ex. resource bundle etc... to the pom file of hit-base-web
 5. Run `bower install`
 6. Run `grunt build`. This will build the client and export to hit-base-tool/hit-base-web/webapps/
 
-## Server Side
-1. mvn install all the dependencies of the project
-2. Go to hit-base-tool root directory and run `mvn install` to generate the war file.
+## Build tool war
+* Go to hit-base-tool root directory and 
+* run `mvn install` to generate the war file.
