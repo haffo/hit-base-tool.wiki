@@ -127,7 +127,7 @@ Example of TestStep.json
   `"id" : 3,`
   `"name" : "Response-TC-1.0",`
   `"description" : "Response-TC-1.0",`
-  `"profileId":"dbf6c675-684b-4cb1-8250-5c88f8fdbfe5",`
+  `"messageId":"dbf6c675-684b-4cb1-8250-5c88f8fdbfe5",`
   `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22",`
   `"constraintId":"2c33463f-c04d-4564-a66d-f236bd0ef9d6"`
 `}`
@@ -141,9 +141,17 @@ Example of TestStep.json
 * TestPackage[.html/.pdf]
 
 
-
 #### Context-free 
+The Context-free test cases are found under Context-free. A Context-free test case folder is identifier by the TestObject.json descriptor file. The TestObject.json descriptor looks a lot like the TestStep.json descriptor file. An example is:
 
+`{`
+  `"id" : 3,`
+  `"name" : "QBP-Z34",`
+  `"description" : "QBP-Z34",`
+  `"messageId":"e2962d0f-b2df-43fb-a157-cfdbd4141493",`
+  `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22_1",`
+  `"constraintId":"d0845a4f-d31c-478e-ae0f-9ea8676a72b2"`
+`}`
 
 #### Documentation
 
