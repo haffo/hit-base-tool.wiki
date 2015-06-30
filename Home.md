@@ -75,7 +75,6 @@ A TestPlan has a list of TestCaseGroups or TestCases. A TestCaseGroup can contai
 A TestPlan folder must contain all its test case and test case groups folder plus the descriptor file called TestPlan.json. The TestPlan is identified by its descriptor file  `TestPlan.json`
 ###### TestPlan.json Example
 ``{``
-  ``"id" : 2,``
   ``"name" : "IZ_Admin_Child",``
   ``"description" : "IZ_Admin_Child"``
 ``}``
@@ -84,7 +83,6 @@ A TestPlan folder must contain all its test case and test case groups folder plu
 A TestCaseGroup folder is under a TestPlan folder and must contain all its test case or test case groups folder plus the descriptor file called TestCaseGroup.json. The TestPlan is identified by its descriptor file  `TestCaseGroup.json`
 ###### TestCaseGroup.json Example
 `{`
-  `"id" : 3,`
   `"name" : "Z41 Display Response Messages",`
   `"description" : "Z41 Display Response Messages"`
 `}`
@@ -94,7 +92,6 @@ A TestCase folder is under a TestPlan or TestCaseGroup folder and must contain a
 * TestCase.json: The descriptor file used to identify a TestCase folder and contains information related to the TestCase such as its name, description etc. An example of TestCase.json is as follow:
 
 `{`
-  `"id" : 3,`
   `"name" : "IZ_1_1_Admin_Child",`
   `"description" : "IZ_1_1_Admin_Child"`
 `}`
@@ -119,12 +116,11 @@ A TestCase folder is under a TestPlan or TestCaseGroup folder and must contain a
 ##### TestStep 
 A TestStep folder is under a TestCase folder and must contain the following files:
 * TestStep.json: The descriptor file used to identify a TestStep folder and contains information related to the TestStep such as its name, description, the profile, constraint and valueSet library it is linked to.
-** profileId: This is the id of a Conformance Profile from Global/Profiles (ConformanceProfile/@ID)
+** messageId: This is the id of a Conformance Profile from Global/Profiles (ConformanceProfile/Messages/Message/@ID)
 ** valueSetLibraryId: This is the id of the Value Set Library from Global/Tables (ValueSetLibrary/@ValueSetLibraryIdentifier)
 ** constraintId: This is the id of a constraint library from Global/Constraints
 Example of TestStep.json
 `{`
-  `"id" : 3,`
   `"name" : "Response-TC-1.0",`
   `"description" : "Response-TC-1.0",`
   `"messageId":"dbf6c675-684b-4cb1-8250-5c88f8fdbfe5",`
@@ -145,13 +141,14 @@ Example of TestStep.json
 The Context-free test cases are found under Context-free. A Context-free test case folder is identifier by the TestObject.json descriptor file. The TestObject.json descriptor looks a lot like the TestStep.json descriptor file. An example is:
 
 `{`
-  `"id" : 3,`
   `"name" : "QBP-Z34",`
   `"description" : "QBP-Z34",`
   `"messageId":"e2962d0f-b2df-43fb-a157-cfdbd4141493",`
   `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22_1",`
   `"constraintId":"d0845a4f-d31c-478e-ae0f-9ea8676a72b2"`
 `}`
+
+A TestObject folder can contain others TestObject folders.
 
 #### Documentation
 
