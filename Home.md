@@ -4,6 +4,7 @@ Welcome to the hit-base-tool wiki!
 This wiki is for developer desiring to create an instance of the ONC MU-3 2015 Certification Program Validation Suites tool from the hit-base-tool.
 
 # Architecture (in progress)
+
 The tool is developed using the following technologies:
 ### Server Side
 * Spring 4 
@@ -89,14 +90,25 @@ A TestCaseGroup folder is under a TestPlan folder and must contain all its test 
 
 ##### TestCase
 A TestCase folder is under a TestPlan or TestCaseGroup folder and must contain all its test steps folder plus the following files:
-* TestCase.json: The descriptor file used to identify a TestCase folder and contains information related to the TestCase such as its name, description etc. An example of TestCase.json is as follow:
+* TestCase.json: The descriptor file used to identify a TestCase folder and contains information related to the TestCase such as its name, description etc.
+ 
+  - name: name of the test case
+  - description: description  of the test case 
+  - type: the type of testing. Possible values are **`Isolated`**, **`DataInstance`**. `Isolated` means communication based test case. `DataInstance` implies there is no communication involved. 
+  - sut: the system under test type. Possible values are Receiver, Initiator.
+
+ Example of TestCase.json:
 
 `{`
   `"name" : "IZ_1_1_Admin_Child",`
-  `"description" : "IZ_1_1_Admin_Child"`
+  `"description" : "IZ_1_1_Admin_Child"`,
+`  "type":"Isolated",`
+  `"sut":"Receiver"`
 `}`
 
-* TestStory.json: Contains the story of  the TestCase and its objectives. Its structure is as follow:
+* TestStory.json:
+***
+ Contains the story of  the TestCase and its objectives. Its structure is as follow:
 
 `{`
           `"teststorydesc" : " No Description",`
@@ -116,16 +128,30 @@ A TestCase folder is under a TestPlan or TestCaseGroup folder and must contain a
 ##### TestStep 
 A TestStep folder is under a TestCase folder and must contain the following files:
 * TestStep.json: The descriptor file used to identify a TestStep folder and contains information related to the TestStep such as its name, description, the profile, constraint and valueSet library it is linked to.
-** messageId: This is the id of a Conformance Profile from Global/Profiles (ConformanceProfile/Messages/Message/@ID)
-** valueSetLibraryId: This is the id of the Value Set Library from Global/Tables (ValueSetLibrary/@ValueSetLibraryIdentifier)
-** constraintId: This is the id of a constraint library from Global/Constraints
+  * name: name of the test case
+  * description: description  of the test case
+  * messageId: This is the id of a Conformance Profile from Global/Profiles (ConformanceProfile/Messages/Message/@ID)
+  * valueSetLibraryId: This is the id of the Value Set Library from Global/Tables (ValueSetLibrary/@ValueSetLibraryIdentifier)
+  * constraintId: This is the id of a constraint library from Global/Constraints 
+  * type: The type of testing. Possible values are TA_Incoming, TA_Outgoing, SUT_Incoming, SUT_Outgoing.
+    1. TA_Incoming: This is for incoming communication from a Test Agent
+    2. TA_Outgoing: This is for outgoing communication from a Test Agent
+    3. SUT_Incoming: This is for incoming communication from the System Under Test
+    4. SUT_Outgoing: This is for incoming communication from a System Under Test
+
+This attribute should be populated only for Isolated Test Case.
+
+* sut: the system under test type. Possible values are Receiver, Initiator.
+
 Example of TestStep.json
 `{`
   `"name" : "Response-TC-1.0",`
   `"description" : "Response-TC-1.0",`
   `"messageId":"dbf6c675-684b-4cb1-8250-5c88f8fdbfe5",`
   `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22",`
-  `"constraintId":"2c33463f-c04d-4564-a66d-f236bd0ef9d6"`
+  `"constraintId":"2c33463f-c04d-4564-a66d-f236bd0ef9d6"`,
+`  "type":"TA_Incoming",`
+  `"position":"2"`
 `}`
  
 * Message.text: An example of message
@@ -138,15 +164,22 @@ Example of TestStep.json
 
 
 #### Contextfree 
-The Context-free test cases are found under Context-free. A Context-free test case folder is identifier by the TestObject.json descriptor file. The TestObject.json descriptor looks a lot like the TestStep.json descriptor file. An example is:
+The Context-free test cases are found under Context-free. A Context-free test case folder is identifier by the TestObject.json descriptor file. The TestObject.json descriptor looks a lot like the TestStep.json descriptor file.
 
-`{`
-  `"name" : "QBP-Z34",`
-  `"description" : "QBP-Z34",`
-  `"messageId":"e2962d0f-b2df-43fb-a157-cfdbd4141493",`
-  `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22_1",`
-  `"constraintId":"d0845a4f-d31c-478e-ae0f-9ea8676a72b2"`
-`}`
+  * name: name of the test case
+  * description: description  of the test case
+  * messageId: This is the id of a Conformance Profile from Global/Profiles (ConformanceProfile/Messages/Message/@ID)
+  * valueSetLibraryId: This is the id of the Value Set Library from Global/Tables (ValueSetLibrary/@ValueSetLibraryIdentifier)
+  * constraintId: This is the id of a constraint library from Global/Constraints 
+
+ Example of TestObject.json:
+  `{`
+    `"name" : "QBP-Z34",`
+    `"description" : "QBP-Z34",`
+    `"messageId":"e2962d0f-b2df-43fb-a157-cfdbd4141493",`
+    `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22_1",`
+    `"constraintId":"d0845a4f-d31c-478e-ae0f-9ea8676a72b2"`
+  `}`
 
 A TestObject folder can contain others TestObject folders.
 
