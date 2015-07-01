@@ -133,11 +133,13 @@ A TestStep folder is under a TestCase folder and must contain the following file
   * messageId: This is the id of a Conformance Profile from Global/Profiles (ConformanceProfile/Messages/Message/@ID)
   * valueSetLibraryId: This is the id of the Value Set Library from Global/Tables (ValueSetLibrary/@ValueSetLibraryIdentifier)
   * constraintId: This is the id of a constraint library from Global/Constraints 
-  * type: The type of testing. Possible values are TA_Incoming, TA_Outgoing, SUT_Incoming, SUT_Outgoing.
+  * type: The type of testing. Possible values are:
     1. TA_Incoming: This is for incoming communication from a Test Agent
     2. TA_Outgoing: This is for outgoing communication from a Test Agent
     3. SUT_Incoming: This is for incoming communication from the System Under Test
     4. SUT_Outgoing: This is for incoming communication from a System Under Test
+    5. SUT_Manual: This is a manual step for the System Under Test. Example is "Clear the SUT DB before proceeding".
+    6. TA_Manual: This is a manual step for the Test Agent. Example is "Clear our DB before proceeding".
 
 This attribute should be populated only for Isolated Test Case.
 
