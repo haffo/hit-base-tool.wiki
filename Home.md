@@ -134,16 +134,14 @@ A TestStep folder is under a TestCase folder and must contain the following file
   * valueSetLibraryId: This is the id of the Value Set Library from Global/Tables (ValueSetLibrary/@ValueSetLibraryIdentifier)
   * constraintId: This is the id of a constraint library from Global/Constraints 
   * type: The type of testing. Possible values are:
-    1. TA_Incoming: This is for incoming communication from a Test Agent
-    2. TA_Outgoing: This is for outgoing communication from a Test Agent
-    3. SUT_Incoming: This is for incoming communication from the System Under Test
-    4. SUT_Outgoing: This is for incoming communication from a System Under Test
-    5. SUT_Manual: This is a manual step for the System Under Test. Example is "Clear the SUT DB before proceeding".
-    6. TA_Manual: This is a manual step for the Test Agent. Example is "Clear our DB before proceeding".
-
+    1. TA_INITIATOR: This is to indicate that the test agent is initiating the communication at this step
+    2. TA_RESPONDER: This is to indicate that the test agent is responding to a communication initiated by the SUT or other agents at this step
+    3. SUT_INITIATOR: This is to indicate that the SUT  is initiating the communication at this step
+    4. SUT_RESPONDER: This is to indicate that the SUT is responding to a communication initiated by a Test Agent at a previous step
+    5. SUT_MANUAL: This is to indicate a manual action is needed to be done by the SUT
+    6. TA_MANUAL: This is to indicate a manual action is needed to be done by a Test Agent.
 This attribute should be populated only for Isolated Test Case.
-
-* sut: the system under test type. Possible values are Receiver, Initiator.
+* sut: The SUT (System Under Test type). Possible values are Receiver, Initiator.
 
 Example of TestStep.json
 `{`
