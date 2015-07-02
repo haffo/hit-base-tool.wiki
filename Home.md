@@ -31,7 +31,7 @@ The new package must either have direct implementation of interfaces in the hit-
 
 
 ### Resource bundle Configuration
-Please see the example resource bundle for the structure of the resource bundle. 
+Please see the [hit-example-resource-bundle](https://github.com/haffo/hit-example-resource-bundle) for the structure of the resource bundle. 
 The tool gets all its confiugration information from the resource bundle. The resource bundle is a maven dependency (jar) containing necessary resources. The structure of the resource bundle is as follow:
 
     1. About
