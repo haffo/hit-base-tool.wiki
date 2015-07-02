@@ -141,7 +141,6 @@ A TestStep folder is under a TestCase folder and must contain the following file
     5. SUT_MANUAL: This is to indicate a manual action is needed to be done by the SUT
     6. TA_MANUAL: This is to indicate a manual action is needed to be done by a Test Agent.
 This attribute should be populated only for Isolated Test Case.
-* sut: The SUT (System Under Test type). Possible values are Receiver, Initiator.
 
 Example of TestStep.json
 `{`
