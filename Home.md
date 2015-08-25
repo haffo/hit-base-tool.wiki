@@ -40,8 +40,9 @@ The tool gets all its confiugration information from the resource bundle. The re
     4. Documentation
     5. Global
        5.1 Global/Profiles
-       5.1 Global/Constraints
-       5.1 Global/Tables
+       5.2 Global/Constraints
+       5.3 Global/Tables
+       5.4 Global/Configs
 
 #### About
 This folder contains the metadata information of the tool. The information are stored in the MetaData.json file with the following structure:
@@ -189,6 +190,78 @@ A TestObject folder can contain others TestObject folders.
 ##### Global/Profiles
 ##### Global/Tables
 ##### Global/Constraints
+##### Global/Configs
+**- Protocols.json **
+
+This file contains information about the protocols fields supported. This is used to display the right html form based on the protocol selected. The content structure is as follow:
+ `{`
+ `"PROTOCOL_DOMAIN":[`
+   `"fields":[`
+      `{`
+        `"name":""`
+        `"children":[`
+           `{`
+             `"name":""`
+             `"path":""`
+           `}`
+         `]`
+      `},`
+`{`
+        `"name":""`
+      `}`
+   `]`
+`]`
+`}`
+
+Example for HL7V2 using MLLP is as follow:
+
+`{`
+  `"MLLP_HL7V2":[`
+   `"fields":[`
+      `{`
+        `"name":"Application Name"`
+        `"children":[`
+           `{`
+             `"name":"Namespace Id"`
+             `"path":"MSH.5.1"`
+           `},`
+           `{`
+             `"name":"Namespace Id Type"`
+             `"path":"MSH.5.2"`
+           `},`
+           `{`
+             `"name":"Namespace Id"`
+             `"path":"MSH.5.3"`
+           `}         `
+         `]`
+      `},`
+`{`
+        `"name":"Facility Name"`
+        `"children":[`
+           `{`
+             `"name":"Namespace Id"`
+             `"path":"MSH.6.1"`
+           `},`
+           `{`
+             `"name":"Namespace Id Type"`
+             `"path":"MSH.6.2"`
+           `},`
+           `{`
+             `"name":"Namespace Id"`
+             `"path":"MSH.6.3"`
+           `}         `
+         `]`
+      `},`
+`{`
+        `"name":"Host Name"`
+      `},`
+`{`
+        `"name":"Port Number"`
+      `}  `
+ 
+   `]`
+`]`
+`}`
 
 # How to build (in progress) 
 ## Fork the repo 
