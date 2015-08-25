@@ -191,10 +191,11 @@ A TestObject folder can contain others TestObject folders.
 ##### Global/Tables
 ##### Global/Constraints
 ##### Global/Configs
-**- Protocols.json **
+* Protocols.json
 
 This file contains information about the protocols fields supported. This is used to display the right html form based on the protocol selected. The content structure is as follow:
- `{`
+ 
+`{`
  `"PROTOCOL_DOMAIN":[`
    `"fields":[`
       `{`
