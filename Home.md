@@ -48,7 +48,7 @@ The base tool in itself is domain independent and is using maven to manage its b
    * gov.nist.hit.core.service.ProfileParser
    * gov.nist.hit.core.service.MessageParser
    * gov.nist.hit.core.service.ResourcebundleLoader
-   * gov.nist.hit.core.service.ValidationReportGenerator
+   * gov.nist.hit.core.service.ValidationReportGenerator (Optional, you can use ValidationReportGeneratorImpl)
 
 5. In the domain specific project create spring singleton beans of the implementations of 
    * gov.nist.hit.core.service.MessageValidator
