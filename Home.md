@@ -1,187 +1,403 @@
 Welcome to the hit-base-tool wiki!
 
 # Overview
+
 This wiki is for developer desiring to create an instance of the ONC MU-3 2015 Certification Program Validation Suites tool from the hit-base-tool.
 
 # Architecture (in progress)
 
 The tool is developed using the following technologies:
+
 ### Server Side
 * Spring 4 
+
 * Hibernate 
+
 * H2 DB
+
 * Maven for build and dependency management 
+
 ### Client Side:
+
 * Angular JS
+
 * Bower 
+
 * Grunt 
+
 * Twitter Bootstrap
 
 # How to configure ?
-The base tool in itself is domain independent and is using maven to manage its build and dependencies. To configure the base the domain developer must:
-1. Fork the hit-base-tool repository 
-2. Create a separate domain specific package (hit-hl7-v2, hit-eprescribing etc...) 
-3- Update the forked repository pom file to include the new package as a dependency.
 
-The new package must either have direct implementation of interfaces in the hit-core or must must have dependencies that have the implementation of the interfaces in the hit-core. The following interface must be implemented in the new package:
+The base tool in itself is domain independent and is using maven to manage its build and dependencies. To configure the base the domain/format developer must:
 
-* gov.nist.hit.core.service.MessageValidator
-* gov.nist.hit.core.service.ProfileParser
-* gov.nist.hit.core.service.MessageParser 
+1. Fork the hit-base-tool repository
+
+2. Create a separate domain specific package (hit-elr, hit-lri etc...)
+
+3. Add the following project as dependencies to the domain specific package created en step 2 
+
+   * https://github.com/haffo/hit-core-hl7v2
+
+   * https://github.com/usnistgov/hit-core-xml 
+
+   * https://github.com/usnistgov/hit-core-edi
+
+4. Implement the following interfaces
+   * gov.nist.hit.core.service.MessageValidator
+   * gov.nist.hit.core.service.ProfileParser
+   * gov.nist.hit.core.service.MessageParser
+   * gov.nist.hit.core.service.ResourcebundleLoader
+   * gov.nist.hit.core.service.ValidationReportGenerator
+
+5. In the domain specific project create spring singleton beans of the implementations of 
+   * gov.nist.hit.core.service.MessageValidator
+   * gov.nist.hit.core.service.ResourcebundleLoader
+   * gov.nist.hit.core.service.ValidationReportGenerator
+
+This can be done by creating a configuration file with @Configuration. Here is an example for HL7v2 format:
+  
+  @Configuration public class ToolWebBeanConfig {
+
+      @Bean
+      public ResourcebundleLoader resourcebundleLoader() {
+          return new HL7V2ResourcebundleLoaderImpl();
+      }
+
+      @Bean
+      public HL7V2ValidationReportGenerator hl7v2ValidationReportGenerator() {
+          return new HL7V2ValidationReportGeneratorImpl();
+      }
+
+      @Bean
+      public HL7V2MessageValidator hl7v2MessageValidator() {
+         return new HL7V2MessageValidatorImpl();
+      }
+  }
 
 
+
+6. Add the resource bundle package as dependency to the new package created en step 2 
+
+7. Update the forked hit-base repository pom file to include the new package created en step 2 as a dependency.
+ 
 ### Resource bundle Configuration
+
 Please see the [hit-example-resource-bundle](https://github.com/haffo/hit-example-resource-bundle) for the structure of the resource bundle. 
 The tool gets all its confiugration information from the resource bundle. The resource bundle is a maven dependency (jar) containing necessary resources. The structure of the resource bundle is as follow:
 
     1. About
-    2. Contextbased 
+    2. Contextbased
+ 
     3. Contextfree
+
     4. Documentation
+
     5. Global
+
        5.1 Global/Profiles
+
        5.2 Global/Constraints
+
        5.3 Global/Tables
+
        5.4 Global/Configs
 
+
 #### About
+
 This folder contains the metadata information of the tool. The information are stored in the MetaData.json file with the following structure:
 
-`{`
-    	`"version"	: "1.0-beta",`
-    	`"igVersion":"",`
-    	`"name"	:"",`
-		`"domain"		:"",`
-		`"adminEmail"	:"",`
-		`"description"	:"",`
-		`"header" 	:"",`
-		`"homeTitle":"Welcome",`
-		`"homeContent":""`
-`}`
+{
+
+    "version"	: "1.0-beta",
+
+    "igVersion":"",
+
+    "name"	:"",
+
+    "domain"		:"",
+
+    "adminEmail"	:"",
+
+    "description"	:"",
+
+    "header" 	:"",
+
+    "homeTitle":"Welcome",
+
+    "homeContent":""
+
+}
+
 
 #### Contextbased 
+
 It contains the non-global context-based artifacts such as TestPlan, TestCaseGroup, TestCase, TestStep etc...
 The dependency is as follow: 
 
-    * TestPlan
-      * TestCaseGroup[0..*]
-        * TestCaseGroup[0..*]
-          * TestCase[1..*]
-             * TestStep[1..*]
-       * TestCase[0..*]
-          * TestStep[1..*]
+     TestPlan
+
+       TestCaseGroup[0..*]
+
+         TestCaseGroup[0..*]
+
+           TestCase[1..*]
+
+              TestStep[1..*]
+
+        TestCase[0..*]
+
+           TestStep[1..*]
+
 
 A TestPlan has a list of TestCaseGroups or TestCases. A TestCaseGroup can contain a list of TestCaseGroups or TestCases. A TestCase  must contain at least one TestStep. 
 
+
 ##### TestPlan
+
 A TestPlan folder must contain all its test case and test case groups folder plus the descriptor file called TestPlan.json. The TestPlan is identified by its descriptor file  `TestPlan.json`
+
 ###### TestPlan.json Example
+
 ``{``
+
   ``"name" : "IZ_Admin_Child",``
+
   ``"description" : "IZ_Admin_Child"``
+
 ``}``
 
 ##### TestCaseGroup
+
 A TestCaseGroup folder is under a TestPlan folder and must contain all its test case or test case groups folder plus the descriptor file called TestCaseGroup.json. The TestPlan is identified by its descriptor file  `TestCaseGroup.json`
+
 ###### TestCaseGroup.json Example
+
 `{`
+
   `"name" : "Z41 Display Response Messages",`
+
   `"description" : "Z41 Display Response Messages"`
+
 `}`
 
 ##### TestCase
+
 A TestCase folder is under a TestPlan or TestCaseGroup folder and must contain all its test steps folder plus the following files:
+
 * TestCase.json: The descriptor file used to identify a TestCase folder and contains information related to the TestCase such as its name, description etc.
  
   - name: name of the test case
+
   - description: description  of the test case 
-  - type: the type of testing. Possible values are **`Isolated`**, **`DataInstance`**. `Isolated` means communication based test case. `DataInstance` implies there is no communication involved. 
+
+  - type: the type of testing. Possible values are **`Isolated`**, **`DataInstance`**. `Isolated` means communication based test case. `DataInstance` implies there is no communication involved.
+ 
   - sut: the system under test type. Possible values are Receiver, Initiator.
 
- Example of TestCase.json:
+ 
+Example of TestCase.json:
 
 `{`
+
   `"name" : "IZ_1_1_Admin_Child",`
+
   `"description" : "IZ_1_1_Admin_Child"`,
+
 `  "type":"Isolated",`
+
   `"sut":"Receiver"`
+
 `}`
 
 * TestStory.json:
+
 ***
  Contains the story of  the TestCase and its objectives. Its structure is as follow:
 
 `{`
           `"teststorydesc" : " No Description",`
+
           `"comments" : "No Comments",`
+
           `"preCondition" : "No PreCondition",`
+
           `"postCondition" : "No PostCondition",`
+
           `"testObjectives" : "No Test Objectives",`
+
           `"evaluationCriteria" : "No evaluation criteria",`
+
           `"notes" : "No Note"`
+
 `}`
 
 * TestStory.pdf
+
 * TestStory.html
+
 * TestPackage.pdf
+
 * TestPackage.html
+
  
 ##### TestStep 
+
 A TestStep folder is under a TestCase folder and must contain the following files:
+
 * TestStep.json: The descriptor file used to identify a TestStep folder and contains information related to the TestStep such as its name, description, the profile, constraint and valueSet library it is linked to.
   * name: name of the test case
+
   * description: description  of the test case
+
   * messageId: This is the id of a Conformance Profile from Global/Profiles (ConformanceProfile/Messages/Message/@ID)
+
   * valueSetLibraryId: This is the id of the Value Set Library from Global/Tables (ValueSetLibrary/@ValueSetLibraryIdentifier)
+
   * constraintId: This is the id of a constraint library from Global/Constraints 
+
   * type: The type of testing. Possible values are:
+
     1. TA_INITIATOR: This is to indicate that the test agent is initiating the communication at this step
-    2. TA_RESPONDER: This is to indicate that the test agent is responding to a communication initiated by the SUT or other agents at this step
+
+    2. TA_RESPONDER: This is to indicate that the test agent is responding to a communication initiated by the 
+SUT or other agents at this step
+
     3. SUT_INITIATOR: This is to indicate that the SUT  is initiating the communication at this step
+
     4. SUT_RESPONDER: This is to indicate that the SUT is responding to a communication initiated by a Test Agent at a previous step
+
     5. SUT_MANUAL: This is to indicate a manual action is needed to be done by the SUT
+
     6. TA_MANUAL: This is to indicate a manual action is needed to be done by a Test Agent.
+
 This attribute should be populated only for Isolated Test Case.
 
-Example of TestStep.json
+#####Examples of TestStep.json
+
+HL7V2
+
 `{`
+
   `"name" : "Response-TC-1.0",`
+
   `"description" : "Response-TC-1.0",`
-  `"messageId":"dbf6c675-684b-4cb1-8250-5c88f8fdbfe5",`
-  `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22",`
-  `"constraintId":"2c33463f-c04d-4564-a66d-f236bd0ef9d6"`,
+
+`  "hl7v2":{`
+
+     `"messageId":"dbf6c675-684b-4cb1-8250-5c88f8fdbfe5",`
+
+     `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22",`
+
+     `"constraintId":"2c33463f-c04d-4564-a66d-f236bd0ef9d6"`
+
+`  }`,
+
 `  "type":"TA_Incoming",`
+
   `"position":"2"`
+
 `}`
  
+
+EDI 
+
+
+`{`
+
+  `"name" : "Response-TC-1.0",`
+
+  `"description" : "Response-TC-1.0",`
+
+`  "edi":{`
+
+     `"messageId":"dbf6c675-684b-4cb1-8250-5c88f8fdbfe5",`
+
+     `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22",`
+
+     `"constraintId":"2c33463f-c04d-4564-a66d-f236bd0ef9d6"`,
+
+`  }`,
+
+`  "type":"TA_Incoming",`
+
+  `"position":"2"`
+
+`}`
+
+
+XML
+
+
+`{`
+
+  `"name" : "Response-TC-1.0",`
+
+  `"description" : "Response-TC-1.0",`
+
+`  "xml":{`
+
+     `"schemaPathList":"[schema1,schema2]",`
+
+     `"schematronPathList":"[schematron1,schematron2]",`
+
+`  }`,
+
+`  "type":"TA_Incoming",`
+
+  `"position":"2"`
+
+`}`
+
 * Message.text: An example of message
+
 * Constraints.xml: The constraint file specific to this test step
+
 * TestStory.[json/html/pdf]
+
 * MessageContent.[json/html/pdf]
+
 * VendorDataSheet.[json/html/pdf]
+
 * JurorDocument.[json/html/pdf]
+
 * TestPackage[.html/.pdf]
 
 
 #### Contextfree 
+
 The Context-free test cases are found under Context-free. A Context-free test case folder is identifier by the TestObject.json descriptor file. The TestObject.json descriptor looks a lot like the TestStep.json descriptor file.
 
   * name: name of the test case
+
   * description: description  of the test case
+
   * messageId: This is the id of a Conformance Profile from Global/Profiles (ConformanceProfile/Messages/Message/@ID)
+
   * valueSetLibraryId: This is the id of the Value Set Library from Global/Tables (ValueSetLibrary/@ValueSetLibraryIdentifier)
+
   * constraintId: This is the id of a constraint library from Global/Constraints 
 
  Example of TestObject.json:
+
   `{`
+
     `"name" : "QBP-Z34",`
+
     `"description" : "QBP-Z34",`
+
     `"messageId":"e2962d0f-b2df-43fb-a157-cfdbd4141493",`
+
     `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22_1",`
+
     `"constraintId":"d0845a4f-d31c-478e-ae0f-9ea8676a72b2"`
+
   `}`
 
+
 A TestObject folder can contain others TestObject folders.
+
 
 #### Documentation
 
@@ -191,102 +407,182 @@ A TestObject folder can contain others TestObject folders.
 ##### Global/Tables
 ##### Global/Constraints
 ##### Global/Configs
+
 * Protocols.json
 
 This file contains information about the protocols fields supported. This is used to display the right html form based on the protocol selected. The content structure is as follow:
  
 `{`
+
  `"PROTOCOL_DOMAIN":[`
+
    `"fields":[`
+
       `{`
+
         `"name":""`
+
         `"children":[`
+
            `{`
+
              `"name":""`
+
              `"path":""`
+
            `}`
+
          `]`
+
       `},`
+
 `{`
+
         `"name":""`
+
       `}`
+
    `]`
+
 `]`
+
 `}`
 
 Example for HL7V2 using MLLP is as follow:
 
 `{`
+
   `"MLLP_HL7V2":[`
+
    `"fields":[`
+
       `{`
+
         `"name":"Application Name"`
+
         `"children":[`
+
            `{`
-             `"name":"Namespace Id"`
+
+             `"name":"Namespace Id"`,
+
              `"path":"MSH.5.1"`
+
            `},`
+
            `{`
-             `"name":"Namespace Id Type"`
+
+             `"name":"Namespace Id Type"`,
+
              `"path":"MSH.5.2"`
+
            `},`
+
            `{`
-             `"name":"Namespace Id"`
+             `"name":"Namespace Id"`,
+
              `"path":"MSH.5.3"`
-           `}         `
+
+           `}  
+       `
          `]`
+
       `},`
+
 `{`
-        `"name":"Facility Name"`
+
+        `"name":"Facility Name"`,
+
         `"children":[`
+
            `{`
              `"name":"Namespace Id"`
+
              `"path":"MSH.6.1"`
+
            `},`
+
            `{`
+
              `"name":"Namespace Id Type"`
+
              `"path":"MSH.6.2"`
+
            `},`
+
            `{`
+
              `"name":"Namespace Id"`
+
              `"path":"MSH.6.3"`
-           `}         `
+
+           `}      
+   `
          `]`
+
       `},`
+
 `{`
+
         `"name":"Host Name"`
+
       `},`
+
 `{`
+
         `"name":"Port Number"`
+
       `}  `
- 
+
    `]`
+
 `]`
+
 `}`
 
+
 # How to build (in progress) 
+
 ## Fork the repo 
+
 For instructions: https://guides.github.com/activities/forking/
 
 ## Install hit-core dependency
+
 * `git clone https://github.com/haffo/hit-core.git hit-core`
+
 * `mvn install`
+
 
 ## Install hit-core-hl7v2 dependency (only for hl7 v2 domain)
 `* git clone https://github.com/haffo/hit-core-hl7v2.git hit-core-hl7v2 `
+
 `* mvn install`
 
+
 ## Add others domain specific dependencies
+
 Ex. resource bundle etc... to the pom file of hit-base-web
 
 ## Build client (optional)
+
 1. Install nodejs: https://nodejs.org/
+
 2. Install grunt and grunt-cli: http://gruntjs.com/getting-started 
+
 3. Navigate to hit-base-tool/hit-base-web/client
+
 4. Run `npm install`
+
 5. Run `bower install`
+
 6. Run `grunt build`. This will build the client and export to hit-base-tool/hit-base-web/webapps/
 
+
 ## Build tool war
+
 * Go to hit-base-tool root directory and 
+
 * run `mvn install` to generate the war file.
+
+
