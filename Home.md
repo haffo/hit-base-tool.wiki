@@ -472,9 +472,10 @@ A TestObject folder can contain others TestObject folders.
 This folder contain the users documentations such as user guides, tutorials, test procedures etc... The developer can provide a name to the document other than the file name by creating a configuration file called UserDocs.json file. The UserDoc element properties are the following:
 * title: title of the document 
 * description: description of the document
-* name: name of the document if no fileLink property set. This property can contain a wilcard (*) (ex. Imm_Data_V1.0_*) to indicate that we are only interested in the latest of this file. The tool will automatically sort the files and select only the most recent one.
-* link: external link of the document if no fileName property set.
+* name: name of the document if no link property set. This property can contain a wilcard (*) (ex. Imm_Data_V1.0_*) to indicate that we are only interested in the latest of this file. The tool will automatically sort the files and select only the most recent one.
+* link: external link of the document if no name property set.
 * date: date when the document is added to the resource bundle.
+* order: ordering number of the document in the list.
 
 An example of UserDocs.json is as follow:
 
