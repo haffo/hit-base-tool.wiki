@@ -92,6 +92,7 @@ The tool gets all its confiugration information from the resource bundle. The re
     3. Contextfree
 
     4. Documentation
+
        4.1 UserDocs
 
        4.2 KnownIssues
@@ -468,50 +469,80 @@ A TestObject folder can contain others TestObject folders.
 
 ##### UserDocs
  
-This folder contain the users documentations such as user guides, tutorials, test procedures etc... The developer can provide a name to the document other than the file name by creating a configuration file called UserDocs.json file.  An example of UserDocs.json is as follow:
+This folder contain the users documentations such as user guides, tutorials, test procedures etc... The developer can provide a name to the document other than the file name by creating a configuration file called UserDocs.json file. The UserDoc element properties are the following:
+* title: title of the document 
+* description: description of the document
+* name: name of the document if no fileLink property set. This property can contain a wilcard (*) (ex. Imm_Data_V1.0_*) to indicate that we are only interested in the latest of this file. The tool will automatically sort the files and select only the most recent one.
+* link: external link of the document if no fileName property set.
+* date: date when the document is added to the resource bundle.
+
+An example of UserDocs.json is as follow:
 
 _UserDocs.json_
 
 `[`
 `{`
-			 `"name":"Understanding LOI Testing",`
-			 `"fileName":"hl7guide-1-4-2012-08.pdf"`
+			 `"title":"Understanding LOI Testing",`
+			 `"name":"hl7guide-1-4-2012-08.pdf"`
+`"date":"06/27/2013"`
+
 			`},`
 			`{`
-			 `"name":"Addendum",`
-			 `"fileName":"Immunization_Clarification_Addendum_R7.pdf"`
+			 `"title":"Addendum",`
+			 `"link":"http://mylink.com/Immunization_Clarification_Addendum_R7.pdf"`
 			`},`
 			`{`
-			  `"name":"Quick Guide",`
-			 `"fileName":"NIST IZ Quick Guide.ppt"`
+			  `"title":"Quick Guide",`
+			 `"description":"Coming soon"`
 			`},`
 			`{`
-			 `"name":"Tutorial",`
-			 `"fileName":"NIST IZ_Tool_Tutorial.ppt"`
+			 `"title":"Tutorial",`
+			 `"name":"NIST IZ_Tool_Tutorial.ppt"`
 			`},`
 			`{`
-			 `"name":"Spreadsheet Data",`
+			 `"title":"Spreadsheet Data",`
 			 `"fileName":"Imm_Data_V1.0_*"`
 			`}`
 
 `]`
 
-The fileName property can contain a wilcard (*) (ex. Imm_Data_V1.0_*) meaning that we are only interested in the latest of this file. The tool will automatically sort the files and select only the most recent one.  
+  
 
 ##### KnownIssues
-This folder can the known issues files. The files can be either doc,docx or pdf. If more that one files are present, the tool will select/display only the latest one.
+This folder contain the known issues files. The files can be either doc,docx or pdf. 
+Developer must edit the configuration file KnownIssues.json to provide descriptive information about each know issue document.
+A KnownIssue element properties are the following:
+* description: description of the document
+* name: name of the document
+* version: version of the document.
+* date: date when the document is added to the resource bundle.
+
+_KnownIssues.json_
+
+`[`
+      `{"version":"1.1.0", "date":"08/15/2013","description":"IZ_Known_Issues 1.1.0.docx", "name":"IZ_Known_Issues_1_1_0.docx"},`
+		`{"version":"1.0.0", "date":"06/27/2013","description":"IZ_Known_Issues 1.0.0.docx", "name":"IZ_Known_Issues 1.0.0.docx"}`
+	`]`
+
 
 ##### ReleaseNotes
-This folder can the releases notes. The files can be either doc,docx or pdf. User must edit the configuration file ReleaseNotes.json to provide descriptive information about each release. An example of ReleaseNotes.json is as folllow:
+This folder can the releases notes. The files can be either doc,docx or pdf. User must edit the configuration file ReleaseNotes.json to provide descriptive information about each release. 
+A ReleaseNote element properties are the following:
+* description: description of the document
+* name: name of the document
+* version: version of the document.
+* date: date when the document is added to the resource bundle.
+
+An example of ReleaseNotes.json is as folllow:
 
 _ReleaseNotes.json_
 
 `[`
-      `{"version":"1.6.0", "date":"08/15/2013","description":"IZ_Release_Notes 1.6.0.docx", "fileName":"IZ_Release_Notes_1_6_0.docx"},`
-		`{"version":"1.5.0", "date":"06/27/2013","description":"IZ_Release_Notes 1.5.0.docx", "fileName":"IZ_Release_Notes 1.5.0.docx"},`
-		`{"version":"1.4.0", "date":"05/31/2013","description":"IZ_Release_Notes 1.4.0.docx", "fileName":"IZ_Release_Notes 1.4.0.docx"},`
-		`{"version":"1.3.0", "date":"04/26/2013","description":"IZ_Release_Notes 1.3.0.docx", "fileName":"IZ_Release_Notes 1.3.0.docx"},`
-		`{"version":"1.2.0", "date":"03/22/2013","description":"IZ_Release_Notes 1.2.0.docx", "fileName":"IZ_Release_Notes 1.2.0.docx"},`
+      `{"version":"1.6.0", "date":"08/15/2013","description":"IZ_Release_Notes 1.6.0.docx", "name":"IZ_Release_Notes_1_6_0.docx"},`
+		`{"version":"1.5.0", "date":"06/27/2013","description":"IZ_Release_Notes 1.5.0.docx", "name":"IZ_Release_Notes 1.5.0.docx"},`
+		`{"version":"1.4.0", "date":"05/31/2013","description":"IZ_Release_Notes 1.4.0.docx", "name":"IZ_Release_Notes 1.4.0.docx"},`
+		`{"version":"1.3.0", "date":"04/26/2013","description":"IZ_Release_Notes 1.3.0.docx", "name":"IZ_Release_Notes 1.3.0.docx"},`
+		`{"version":"1.2.0", "date":"03/22/2013","description":"IZ_Release_Notes 1.2.0.docx", "name":"IZ_Release_Notes 1.2.0.docx"},`
 		`{"version":"1.1.0", "date":"02/15/2013","description":"IZ_Release_Notes.1.1.0.docx", "fileName":"IZ_Release_Notes.1.1.0.docx"},`
 		`{"version":"1.0.0", "date":"12/15/2012","description":"Initial Release"}`
 	`]`
