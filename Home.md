@@ -485,24 +485,29 @@ _UserDocs.json_
 `{`
 			 `"title":"Understanding LOI Testing",`
 			 `"name":"hl7guide-1-4-2012-08.pdf"`
-`"date":"06/27/2013"`
+`"date":"06/27/2013"`,
+`"order":1`
 
 			`},`
 			`{`
 			 `"title":"Addendum",`
-			 `"link":"http://mylink.com/Immunization_Clarification_Addendum_R7.pdf"`
+			 `"link":"http://mylink.com/Immunization_Clarification_Addendum_R7.pdf"`,
+`"order":2`
 			`},`
 			`{`
 			  `"title":"Quick Guide",`
-			 `"description":"Coming soon"`
+			 `"description":"Coming soon"`,
+`"order":3`
 			`},`
 			`{`
 			 `"title":"Tutorial",`
-			 `"name":"NIST IZ_Tool_Tutorial.ppt"`
+			 `"name":"NIST IZ_Tool_Tutorial.ppt"`,
+`"order":4`
 			`},`
 			`{`
 			 `"title":"Spreadsheet Data",`
-			 `"name":"Imm_Data_V1.0_*"`
+			 `"name":"Imm_Data_V1.0_*"`,
+`"order":5`
 			`}`
 
 `]`
