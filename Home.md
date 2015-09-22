@@ -92,6 +92,11 @@ The tool gets all its confiugration information from the resource bundle. The re
     3. Contextfree
 
     4. Documentation
+       4.1 UserDocs
+
+       4.2 KnownIssues
+
+       4.3 ReleaseNotes 
 
     5. Global
 
@@ -380,26 +385,137 @@ The Context-free test cases are found under Context-free. A Context-free test ca
   * constraintId: This is the id of a constraint library from Global/Constraints 
 
  Example of TestObject.json:
+HL7V2
 
-  `{`
+`{`
 
-    `"name" : "QBP-Z34",`
+  `"name" : "Response-TC-1.0",`
 
-    `"description" : "QBP-Z34",`
+  `"description" : "Response-TC-1.0",`
 
-    `"messageId":"e2962d0f-b2df-43fb-a157-cfdbd4141493",`
+`  "hl7v2":{`
 
-    `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22_1",`
+     `"messageId":"dbf6c675-684b-4cb1-8250-5c88f8fdbfe5",`
 
-    `"constraintId":"d0845a4f-d31c-478e-ae0f-9ea8676a72b2"`
+     `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22",`
 
-  `}`
+     `"constraintId":"2c33463f-c04d-4564-a66d-f236bd0ef9d6"`
+
+`  }`,
+
+`  "type":"TA_Incoming",`
+
+  `"position":"2"`
+
+`}`
+ 
+
+EDI 
+
+
+`{`
+
+  `"name" : "Response-TC-1.0",`
+
+  `"description" : "Response-TC-1.0",`
+
+`  "edi":{`
+
+     `"messageId":"dbf6c675-684b-4cb1-8250-5c88f8fdbfe5",`
+
+     `"valueSetLibraryId":"IZ_ValueSetLibarary_Z22",`
+
+     `"constraintId":"2c33463f-c04d-4564-a66d-f236bd0ef9d6"`,
+
+`  }`,
+
+`  "type":"TA_Incoming",`
+
+  `"position":"2"`
+
+`}`
+
+
+XML
+
+
+`{`
+
+  `"name" : "Response-TC-1.0",`
+
+  `"description" : "Response-TC-1.0",`
+
+`  "xml":{`
+
+     `"schemaPathList":"[schema1,schema2]",`
+
+     `"schematronPathList":"[schematron1,schematron2]",`
+
+`  }`,
+
+`  "type":"TA_Incoming",`
+
+  `"position":"2"`
+
+`}`
+
 
 
 A TestObject folder can contain others TestObject folders.
 
 
 #### Documentation
+
+##### UserDocs
+ 
+This folder contain the users documentations such as user guides, tutorials, test procedures etc... The developer can provide a name to the document other than the file name by creating a configuration file called UserDocs.json file.  An example of UserDocs.json is as follow:
+
+_UserDocs.json_
+
+`[`
+`{`
+			 `"name":"Understanding LOI Testing",`
+			 `"fileName":"hl7guide-1-4-2012-08.pdf"`
+			`},`
+			`{`
+			 `"name":"Addendum",`
+			 `"fileName":"Immunization_Clarification_Addendum_R7.pdf"`
+			`},`
+			`{`
+			  `"name":"Quick Guide",`
+			 `"fileName":"NIST IZ Quick Guide.ppt"`
+			`},`
+			`{`
+			 `"name":"Tutorial",`
+			 `"fileName":"NIST IZ_Tool_Tutorial.ppt"`
+			`},`
+			`{`
+			 `"name":"Spreadsheet Data",`
+			 `"fileName":"Imm_Data_V1.0_*"`
+			`}`
+
+`]`
+
+The fileName property can contain a wilcard (*) (ex. Imm_Data_V1.0_*) meaning that we are only interested in the latest of this file. The tool will automatically sort the files and select only the most recent one.  
+
+##### KnownIssues
+This folder can the known issues files. The files can be either doc,docx or pdf. If more that one files are present, the tool will select/display only the latest one.
+
+##### ReleaseNotes
+This folder can the releases notes. The files can be either doc,docx or pdf. User must edit the configuration file ReleaseNotes.json to provide descriptive information about each release. An example of ReleaseNotes.json is as folllow:
+
+_ReleaseNotes.json_
+
+`[`
+      `{"version":"1.6.0", "date":"08/15/2013","description":"IZ_Release_Notes 1.6.0.docx", "fileName":"IZ_Release_Notes_1_6_0.docx"},`
+		`{"version":"1.5.0", "date":"06/27/2013","description":"IZ_Release_Notes 1.5.0.docx", "fileName":"IZ_Release_Notes 1.5.0.docx"},`
+		`{"version":"1.4.0", "date":"05/31/2013","description":"IZ_Release_Notes 1.4.0.docx", "fileName":"IZ_Release_Notes 1.4.0.docx"},`
+		`{"version":"1.3.0", "date":"04/26/2013","description":"IZ_Release_Notes 1.3.0.docx", "fileName":"IZ_Release_Notes 1.3.0.docx"},`
+		`{"version":"1.2.0", "date":"03/22/2013","description":"IZ_Release_Notes 1.2.0.docx", "fileName":"IZ_Release_Notes 1.2.0.docx"},`
+		`{"version":"1.1.0", "date":"02/15/2013","description":"IZ_Release_Notes.1.1.0.docx", "fileName":"IZ_Release_Notes.1.1.0.docx"},`
+		`{"version":"1.0.0", "date":"12/15/2012","description":"Initial Release"}`
+	`]`
+ 
 
 #### Global
 
