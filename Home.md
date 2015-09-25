@@ -73,6 +73,7 @@ This can be done by creating a configuration file with @Configuration. Here is a
       public HL7V2MessageValidator hl7v2MessageValidator() {
          return new HL7V2MessageValidatorImpl();
       }
+
   }
 
 
