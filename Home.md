@@ -54,7 +54,7 @@ The base tool in itself is domain independent and is using maven to manage its b
    * gov.nist.hit.core.service.MessageValidator
    * gov.nist.hit.core.service.ResourcebundleLoader
    * gov.nist.hit.core.service.ValidationReportGenerator
-   * gov.nist.hit.core.service.MessageParser; 
+   * gov.nist.hit.core.service.MessageParser
 
 This can be done by creating a configuration file with @Configuration. Here is an example for HL7v2 format:
   
