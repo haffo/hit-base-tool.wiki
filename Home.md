@@ -74,6 +74,7 @@ This can be done by creating a configuration file with @Configuration. Here is a
       public HL7V2MessageValidator hl7v2MessageValidator() {
          return new HL7V2MessageValidatorImpl();
       }
+
       @Bean
       public HL7V2MessageParser hl7v2MessageParser() {
          return new HL7V2MessageParserImpl();
