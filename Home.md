@@ -67,7 +67,7 @@ This can be done by creating a configuration file with @Configuration. Here is a
 
       @Bean
       public ValidationReportGenerator hl7v2ValidationReportGenerator() {
-          return new ValidationReportGeneratorImpl();
+          return new HL7V2ValidationReportGeneratorImpl();
       }
 
       @Bean
