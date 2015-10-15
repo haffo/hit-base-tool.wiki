@@ -205,7 +205,7 @@ A TestCase folder is under a TestPlan or TestCaseGroup folder and must contain a
 
   - description: description  of the test case 
 
-  - type: the type of testing. Possible values are **`Isolated`**, **`DataInstance`**. `Isolated` means communication based test case. `DataInstance` implies there is no communication involved.
+  - type: the type of testing. Possible values are **`ISOLATED`**, **`DATAINSTANCE`**. `ISOLATED` means communication based test case. `DATAINSTANCE` implies there is no communication involved.
  
   - sut: the system under test type. Possible values are Receiver, Initiator.
 
@@ -218,7 +218,7 @@ Example of TestCase.json:
 
   `"description" : "IZ_1_1_Admin_Child"`,
 
-`  "type":"Isolated",`
+`  "type":"ISOLATED",`
 
   `"sut":"Receiver"`
 
@@ -284,6 +284,8 @@ SUT or other agents at this step
     5. SUT_MANUAL: This is to indicate a manual action is needed to be done by the SUT
 
     6. TA_MANUAL: This is to indicate a manual action is needed to be done by a Test Agent.
+  
+    7. DATAINSTANCE: This is to indicate that this a simple message validation with no communication involved.
 
 This attribute should be populated only for Isolated Test Case.
 
@@ -307,7 +309,7 @@ HL7V2
 
 `  }`,
 
-`  "type":"TA_Incoming",`
+`  "type":"TA_INCOMING",`
 
   `"position":"2"`
 
@@ -333,7 +335,7 @@ EDI
 
 `  }`,
 
-`  "type":"TA_Incoming",`
+`  "type":"TA_INCOMING",`
 
   `"position":"2"`
 
@@ -357,7 +359,7 @@ XML
 
 `  }`,
 
-`  "type":"TA_Incoming",`
+`  "type":"TA_INCOMING",`
 
   `"position":"2"`
 
@@ -411,7 +413,7 @@ HL7V2
 
 `  }`,
 
-`  "type":"TA_Incoming",`
+`  "type":"DATAINSTANCE",`
 
   `"position":"2"`
 
@@ -437,7 +439,7 @@ EDI
 
 `  }`,
 
-`  "type":"TA_Incoming",`
+`  "type":"TA_INCOMING",`
 
   `"position":"2"`
 
@@ -461,7 +463,7 @@ XML
 
 `  }`,
 
-`  "type":"TA_Incoming",`
+`  "type":"TA_INCOMING",`
 
   `"position":"2"`
 
@@ -823,4 +825,3 @@ Ex. resource bundle etc... to the pom file of hit-base-web
 * Go to hit-base-tool root directory and 
 
 * run `mvn install` to generate the war file.
-
