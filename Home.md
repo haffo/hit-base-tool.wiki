@@ -373,7 +373,7 @@ XML
 
 * MessageContent.[json/html/pdf]
 
-* VendorDataSheet.[json/html/pdf]
+* TestDataSpecification.[json/html/pdf]
 
 * JurorDocument.[json/html/pdf]
 
@@ -646,6 +646,9 @@ Example of ProfileInfo.html is:
 
 
 ##### Global/Tables
+This folder contains the list of value sets library files (xml). 
+It also contains the Copyright.html for copyright information.
+
 ##### Global/Constraints
 ##### Global/Configs
 
