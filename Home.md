@@ -558,7 +558,7 @@ _ReleaseNotes.json_
 		`{"version":"1.4.0", "date":"05/31/2013","description":"IZ_Release_Notes 1.4.0.docx", "name":"IZ_Release_Notes 1.4.0.docx"},`
 		`{"version":"1.3.0", "date":"04/26/2013","description":"IZ_Release_Notes 1.3.0.docx", "name":"IZ_Release_Notes 1.3.0.docx"},`
 		`{"version":"1.2.0", "date":"03/22/2013","description":"IZ_Release_Notes 1.2.0.docx", "name":"IZ_Release_Notes 1.2.0.docx"},`
-		`{"version":"1.1.0", "date":"02/15/2013","description":"IZ_Release_Notes.1.1.0.docx", "fileName":"IZ_Release_Notes.1.1.0.docx"},`
+		`{"version":"1.1.0", "date":"02/15/2013","description":"IZ_Release_Notes.1.1.0.docx", "name":"IZ_Release_Notes.1.1.0.docx"},`
 		`{"version":"1.0.0", "date":"12/15/2012","description":"Initial Release"}`
 	`]`
  
