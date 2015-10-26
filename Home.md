@@ -119,7 +119,8 @@ The tool gets all its confiugration information from the resource bundle. The re
 
 #### About
 
-This folder contains the metadata information of the tool. The information are stored in the MetaData.json file with the following structure:
+This folder contains the;
+* MetaData.json: Information about tool.
 
 {
 
@@ -135,14 +136,15 @@ This folder contains the metadata information of the tool. The information are s
 
     "description"	:"",
 
-    "header" 	:"",
-
-    "homeTitle":"Welcome",
-
-    "homeContent":""
+    "header" 	:""
 
 }
 
+* Acknowledgment.html: Acknowledgment
+* Disclaimer.html: Disclaimer
+* Confidentiality.html: Confidentiality
+* Home.html: Home Page Info: 
+* ValidationResultInfo.html: Validation Result Categories Descriptions
 
 #### Contextbased 
 
