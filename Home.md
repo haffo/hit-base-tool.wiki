@@ -535,8 +535,8 @@ A KnownIssue element properties are the following:
 _KnownIssues.json_
 
 `[`
-      `{"version":"1.1.0", "date":"08/15/2013","description":"IZ_Known_Issues 1.1.0.docx", "name":"IZ_Known_Issues_1_1_0.docx"},`
-		`{"version":"1.0.0", "date":"06/27/2013","description":"IZ_Known_Issues 1.0.0.docx", "name":"IZ_Known_Issues 1.0.0.docx"}`
+      `{"version":"1.1.0", "date":"08/15/2013","comments":"IZ_Known_Issues 1.1.0.docx", "name":"IZ_Known_Issues_1_1_0.docx"},`
+		`{"version":"1.0.0", "date":"06/27/2013","comments":"IZ_Known_Issues 1.0.0.docx", "name":"IZ_Known_Issues 1.0.0.docx"}`
 	`]`
 
 
@@ -553,13 +553,13 @@ An example of ReleaseNotes.json is as folllow:
 _ReleaseNotes.json_
 
 `[`
-      `{"version":"1.6.0", "date":"08/15/2013","description":"IZ_Release_Notes 1.6.0.docx", "name":"IZ_Release_Notes_1_6_0.docx"},`
-		`{"version":"1.5.0", "date":"06/27/2013","description":"IZ_Release_Notes 1.5.0.docx", "name":"IZ_Release_Notes 1.5.0.docx"},`
-		`{"version":"1.4.0", "date":"05/31/2013","description":"IZ_Release_Notes 1.4.0.docx", "name":"IZ_Release_Notes 1.4.0.docx"},`
-		`{"version":"1.3.0", "date":"04/26/2013","description":"IZ_Release_Notes 1.3.0.docx", "name":"IZ_Release_Notes 1.3.0.docx"},`
-		`{"version":"1.2.0", "date":"03/22/2013","description":"IZ_Release_Notes 1.2.0.docx", "name":"IZ_Release_Notes 1.2.0.docx"},`
-		`{"version":"1.1.0", "date":"02/15/2013","description":"IZ_Release_Notes.1.1.0.docx", "name":"IZ_Release_Notes.1.1.0.docx"},`
-		`{"version":"1.0.0", "date":"12/15/2012","description":"Initial Release"}`
+      `{"version":"1.6.0", "date":"08/15/2013","comments":"IZ_Release_Notes 1.6.0.docx", "name":"IZ_Release_Notes_1_6_0.docx"},`
+		`{"version":"1.5.0", "date":"06/27/2013","comments":"IZ_Release_Notes 1.5.0.docx", "name":"IZ_Release_Notes 1.5.0.docx"},`
+		`{"version":"1.4.0", "date":"05/31/2013","comments":"IZ_Release_Notes 1.4.0.docx", "name":"IZ_Release_Notes 1.4.0.docx"},`
+		`{"version":"1.3.0", "date":"04/26/2013","comments":"IZ_Release_Notes 1.3.0.docx", "name":"IZ_Release_Notes 1.3.0.docx"},`
+		`{"version":"1.2.0", "date":"03/22/2013","comments":"IZ_Release_Notes 1.2.0.docx", "name":"IZ_Release_Notes 1.2.0.docx"},`
+		`{"version":"1.1.0", "date":"02/15/2013","comments":"IZ_Release_Notes.1.1.0.docx", "name":"IZ_Release_Notes.1.1.0.docx"},`
+		`{"version":"1.0.0", "date":"12/15/2012","comments":"Initial Release"}`
 	`]`
  
 
