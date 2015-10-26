@@ -535,16 +535,17 @@ A KnownIssue element properties are the following:
 _KnownIssues.json_
 
 `[`
-      `{"version":"1.1.0", "date":"08/15/2013","comments":"IZ_Known_Issues 1.1.0.docx", "name":"IZ_Known_Issues_1_1_0.docx"},`
-		`{"version":"1.0.0", "date":"06/27/2013","comments":"IZ_Known_Issues 1.0.0.docx", "name":"IZ_Known_Issues 1.0.0.docx"}`
+      `{"version":"1.1.0", "date":"08/15/2013","comments":"IZ_Known_Issues 1.1.0.docx", "name":"IZ_Known_Issues_1_1_0.docx", "title":"Known Issues 1.1.0"},`
+		`{"version":"1.0.0", "date":"06/27/2013","comments":"IZ_Known_Issues 1.0.0.docx", "name":"IZ_Known_Issues 1.0.0.docx", "title":"Known Issues 1.0.0"}`
 	`]`
 
 
 ##### ReleaseNotes
 This folder can the releases notes. The files can be either doc,docx or pdf. User must edit the configuration file ReleaseNotes.json to provide descriptive information about each release. 
 A ReleaseNote element properties are the following:
-* description: description of the document
-* name: name of the document
+* comments: comments on the document
+* name: name of the file
+* title: title of the document
 * version: version of the document.
 * date: date when the document is added to the resource bundle.
 
@@ -553,12 +554,12 @@ An example of ReleaseNotes.json is as folllow:
 _ReleaseNotes.json_
 
 `[`
-      `{"version":"1.6.0", "date":"08/15/2013","comments":"IZ_Release_Notes 1.6.0.docx", "name":"IZ_Release_Notes_1_6_0.docx"},`
-		`{"version":"1.5.0", "date":"06/27/2013","comments":"IZ_Release_Notes 1.5.0.docx", "name":"IZ_Release_Notes 1.5.0.docx"},`
-		`{"version":"1.4.0", "date":"05/31/2013","comments":"IZ_Release_Notes 1.4.0.docx", "name":"IZ_Release_Notes 1.4.0.docx"},`
-		`{"version":"1.3.0", "date":"04/26/2013","comments":"IZ_Release_Notes 1.3.0.docx", "name":"IZ_Release_Notes 1.3.0.docx"},`
-		`{"version":"1.2.0", "date":"03/22/2013","comments":"IZ_Release_Notes 1.2.0.docx", "name":"IZ_Release_Notes 1.2.0.docx"},`
-		`{"version":"1.1.0", "date":"02/15/2013","comments":"IZ_Release_Notes.1.1.0.docx", "name":"IZ_Release_Notes.1.1.0.docx"},`
+      `{"version":"1.6.0", "date":"08/15/2013","comments":"IZ_Release_Notes 1.6.0.docx", "name":"IZ_Release_Notes_1_6_0.docx","title":"Release Notes 1.6.0 "},`
+		`{"version":"1.5.0", "date":"06/27/2013","comments":"IZ_Release_Notes 1.5.0.docx", "name":"IZ_Release_Notes 1.5.0.docx","title":"Release Notes 1.5.0 "},`
+		`{"version":"1.4.0", "date":"05/31/2013","comments":"IZ_Release_Notes 1.4.0.docx", "name":"IZ_Release_Notes 1.4.0.docx","title":"Release Notes 1.4.0 "},`
+		`{"version":"1.3.0", "date":"04/26/2013","comments":"IZ_Release_Notes 1.3.0.docx", "name":"IZ_Release_Notes 1.3.0.docx","title":"Release Notes 1.3.0 "},`
+		`{"version":"1.2.0", "date":"03/22/2013","comments":"IZ_Release_Notes 1.2.0.docx", "name":"IZ_Release_Notes 1.2.0.docx","title":"Release Notes 1.2.0 "},`
+		`{"version":"1.1.0", "date":"02/15/2013","comments":"IZ_Release_Notes.1.1.0.docx", "name":"IZ_Release_Notes.1.1.0.docx","title":"Release Notes 1.1.0 "},`
 		`{"version":"1.0.0", "date":"12/15/2012","comments":"Initial Release"}`
 	`]`
  
