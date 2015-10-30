@@ -273,23 +273,21 @@ A TestStep folder is under a TestCase folder and must contain the following file
   * constraintId: This is the id of a constraint library from Global/Constraints 
 
   * type: The type of testing. Possible values are:
+      
+      * TA_INITIATOR: This is to indicate that the test agent is initiating the communication at this step
 
-    1. TA_INITIATOR: This is to indicate that the test agent is initiating the communication at this step
-
-    2. TA_RESPONDER: This is to indicate that the test agent is responding to a communication initiated by the 
+      * TA_RESPONDER: This is to indicate that the test agent is responding to a communication initiated by the 
 SUT or other agents at this step
 
-    3. SUT_INITIATOR: This is to indicate that the SUT  is initiating the communication at this step
+      * SUT_INITIATOR: This is to indicate that the SUT  is initiating the communication at this step
 
-    4. SUT_RESPONDER: This is to indicate that the SUT is responding to a communication initiated by a Test Agent at a previous step
+      * SUT_RESPONDER: This is to indicate that the SUT is responding to a communication initiated by a Test Agent at a previous step
 
-    5. SUT_MANUAL: This is to indicate a manual action is needed to be done by the SUT
+      * SUT_MANUAL: This is to indicate a manual action is needed to be done by the SUT
 
-    6. TA_MANUAL: This is to indicate a manual action is needed to be done by a Test Agent.
+      * TA_MANUAL: This is to indicate a manual action is needed to be done by a Test Agent.
   
-    7. DATAINSTANCE: This is to indicate that this a simple message validation with no communication involved.
-
-This attribute should be populated only for Isolated Test Case.
+      * DATAINSTANCE: This is to indicate that this a simple message validation with no communication involved.
 
 #####Examples of TestStep.json
 
