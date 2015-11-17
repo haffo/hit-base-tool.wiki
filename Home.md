@@ -651,11 +651,16 @@ This folder contains the list of value sets library files (xml).
 It also contains the Copyright.html for copyright information.
 
 ##### Global/Constraints
-##### Global/Configs
+##### Global/Communication
 
-* Protocols.json
+* Communication.json
 
 This file contains information about the protocols fields supported. This is used to display the right html form based on the protocol selected. The content structure is as follow:
+
+Coming soon. 
+
+
+
  
 `{`
 
