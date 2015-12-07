@@ -105,6 +105,8 @@ The tool gets all its confiugration information from the resource bundle. The re
        4.2 KnownIssues
 
        4.3 ReleaseNotes 
+      
+       4.4 Downloads 
 
     5. Global
 
@@ -563,6 +565,27 @@ _ReleaseNotes.json_
 		`{"version":"1.0.0", "date":"12/15/2012","comments":"Initial Release"}`
 	`]`
  
+##### Downloads 
+Contains Downloads.json which provide information to the war files and the installation guide. The installation guide file must be located in the "Downloads" folder. 
+
+Downloads.json 
+
+`{`
+	`"installationGuide":{`
+		`"title":"Installation.Guide.-.NIST.HL7v2.Validation.Tools.v1-2.docx",`
+		`"name":"Installation.Guide.-.NIST.HL7v2.Validation.Tools.v1-2.docx",`
+		`"date":"12/07/2015"`
+	 `},`
+	 `"downloads" : [`
+			`{`
+			 `"title":"iztool-1.0-beta",`
+			 `"link":"http://hit-testing2.nist.gov/wars/iztool-1.0-beta.zip",`
+			 `"date":"12/07/2015"`
+  			`} 		`
+	`]`
+`}`
+
+
 
 #### Global
 
