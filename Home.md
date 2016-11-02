@@ -221,11 +221,7 @@ Example of TestCase.json:
 
   `"description" : "IZ_1_1_Admin_Child"`,
 
-`  "type":"ISOLATED",`
-
-  `"documents":[
-
-]
+`  "type":"ISOLATED"`
 
 `}`
 
