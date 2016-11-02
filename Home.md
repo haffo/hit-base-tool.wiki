@@ -211,8 +211,7 @@ A TestCase folder is under a TestPlan or TestCaseGroup folder and must contain a
 
   - type: the type of testing. Possible values are **`ISOLATED`**, **`DATAINSTANCE`**. `ISOLATED` means communication based test case. `DATAINSTANCE` implies there is no communication involved.
  
-  - sut: the system under test type. Possible values are Receiver, Initiator.
-
+  - documents: contains the documents of the test case
  
 Example of TestCase.json:
 
@@ -224,7 +223,9 @@ Example of TestCase.json:
 
 `  "type":"ISOLATED",`
 
-  `"sut":"Receiver"`
+  `"documents":[
+
+]
 
 `}`
 
